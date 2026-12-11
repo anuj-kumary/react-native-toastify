@@ -235,7 +235,7 @@ export const ToastProvider: React.FC<ToastProviderProps> = ({
 
   const toastLayer = (
     <View
-      style={styles.toastContainer}
+      style={[StyleSheet.absoluteFill, styles.toastContainer]}
       pointerEvents="box-none"
       testID="toast-layer"
       onLayout={(e) => setLayer({ y: e.nativeEvent.layout.y, height: e.nativeEvent.layout.height })}
@@ -295,7 +295,6 @@ export const ToastHost: React.FC = () => {
 
 const styles = StyleSheet.create({
   toastContainer: {
-    ...StyleSheet.absoluteFillObject,
     zIndex: 9999,
     elevation: 9999,
   },
